@@ -1,0 +1,14 @@
+--- a/src/cfsp/core/fix/CFSPFixManager.cpp
++++ b/src/cfsp/core/fix/CFSPFixManager.cpp
+@@ -3,7 +3,10 @@
+ 
+ namespace coral_fans::cfsp::fix {
+ void CFSPFixManager::cfspBugFixHook() {
+-    this->featureFix();
++    // [CFSP chunkfix fallback] 禁用 3.4.0 自带的旧区块加载 hook。
++    // 这是备用方案：仅在打了 01 补丁后仍然不能加载区块时，才改用本文件。
++    // 上游在 26.20.1 的 "fix chunk load bug" 提交中移除了 featureFix()。
++    // this->featureFix();
+     this->handItemFix();
+     this->sapiFix();
+ }
